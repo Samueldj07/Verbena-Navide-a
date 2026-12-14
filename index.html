@@ -55,7 +55,7 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
 <header class="top"><div class="w">
   <a class="brand" href="#inicio"><svg><use href="#holly"/></svg><span>5ta Verbena <i>Navideña</i></span></a>
   <nav class="nav">
-    <a href="#programa">Programa</a><a href="#recuerdos">Galería</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
+    <a href="#programa">Programa</a><a href="#recuerdos">Galería</a><a href="#comerciantes">Comerciantes</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
   </nav>
 </div></header>
 
@@ -205,6 +205,37 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
     <div class="afs" id="afs"></div>
   </div>
 </section>
+
+<style>
+.com{position:relative;padding:70px 0;overflow:hidden}
+.com .card{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:center;background:light-dark(#fffaf0,#203328);border:2px solid var(--gold);border-radius:24px;padding:36px;box-shadow:0 16px 40px rgb(60 30 10/.12)}
+.com h2{margin-bottom:.2em}.com p{margin:.4em 0;max-width:56ch}
+.com ol{margin:14px 0 0;padding-left:1.3em}.com ol a{white-space:nowrap}.com li{margin:6px 0}
+.com .acts{display:flex;flex-direction:column;gap:12px}
+.com .acts .btn{width:100%}
+.com .acts small{color:var(--mut);text-align:center}
+.com .h{position:absolute;width:90px;height:56px;right:22px;top:-26px;transform:rotate(12deg)}
+@media(max-width:760px){.com .card{grid-template-columns:minmax(0,1fr);padding:26px 20px}}
+</style>
+<section class="com" id="comerciantes"><div class="w">
+  <div class="card">
+    <svg class="h" aria-hidden="true"><use href="#holly"/></svg>
+    <div>
+      <h2>¿Eres comerciante o artesano?</h2>
+      <div class="orn" style="justify-content:flex-start;margin-left:0"><span></span><svg><use href="#star"/></svg><span></span></div>
+      <p>Si deseas participar en la 5ta Verbena Navideña con tu negocio, tus artesanías o tu comida, sigue estos pasos:</p>
+      <ol>
+        <li>Llena el formulario de participación.</li>
+        <li>Escríbenos por WhatsApp al <a href="https://wa.me/19392540736">939-254-0736</a> para más información.</li>
+      </ol>
+    </div>
+    <div class="acts">
+      <a class="btn r" href="https://docs.google.com/forms/d/e/1FAIpQLSf3GmpEKXlf-rmJVv5I83zgVcMV8M3IdN_BGuCCZ7bVxlGPXA/viewform?usp=sharing&amp;ouid=113249521163593793956">Llenar el formulario</a>
+      <a class="btn o" href="https://wa.me/19392540736?text=Hola%2C%20soy%20comerciante%20y%20quiero%20participar%20en%20la%205ta%20Verbena%20Navide%C3%B1a.">Escribir por WhatsApp</a>
+      <small>939-254-0736</small>
+    </div>
+  </div>
+</div></section>
 
 <section class="sec" id="auspiciadores">
   <svg class="deco" style="width:100px;height:62px;right:-8px;top:40px;transform:rotate(16deg)"><use href="#holly"/></svg>
