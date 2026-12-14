@@ -214,6 +214,7 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
 .com .acts{display:flex;flex-direction:column;gap:12px}
 .com .acts .btn{width:100%}
 .com .acts small{color:var(--mut);text-align:center}
+.com .lim{display:inline-block;background:var(--redbg);color:#fff;padding:6px 14px;border-radius:999px;font-size:14.5px}.com .lim b{color:#fff}
 .com .h{position:absolute;width:90px;height:56px;right:22px;top:-26px;transform:rotate(12deg)}
 @media(max-width:760px){.com .card{grid-template-columns:minmax(0,1fr);padding:26px 20px}}
 </style>
@@ -223,6 +224,7 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
     <div>
       <h2>¿Eres comerciante o artesano?</h2>
       <div class="orn" style="justify-content:flex-start;margin-left:0"><span></span><svg><use href="#star"/></svg><span></span></div>
+      <p class="lim" id="limTxt"><b>Fecha límite: jueves 17 de diciembre de 2026.</b> Sujeto a espacio disponible.</p>
       <p>Si deseas participar en la 5ta Verbena Navideña con tu negocio, tus artesanías o tu comida, sigue estos pasos:</p>
       <ol>
         <li>Llena el formulario de participación.</li>
@@ -230,7 +232,7 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
       </ol>
     </div>
     <div class="acts">
-      <a class="btn r" href="https://docs.google.com/forms/d/e/1FAIpQLSf3GmpEKXlf-rmJVv5I83zgVcMV8M3IdN_BGuCCZ7bVxlGPXA/viewform?usp=sharing&amp;ouid=113249521163593793956">Llenar el formulario</a>
+      <a class="btn r" id="btnForm" href="https://docs.google.com/forms/d/e/1FAIpQLSf3GmpEKXlf-rmJVv5I83zgVcMV8M3IdN_BGuCCZ7bVxlGPXA/viewform?usp=sharing&amp;ouid=113249521163593793956">Llenar el formulario</a>
       <a class="btn o" href="https://wa.me/19392540736?text=Hola%2C%20soy%20comerciante%20y%20quiero%20participar%20en%20la%205ta%20Verbena%20Navide%C3%B1a.">Escribir por WhatsApp</a>
       <small>939-254-0736</small>
     </div>
@@ -478,6 +480,7 @@ function tick(){const n=Date.now();let ms=INI-n;
     $('#cdD').textContent=d;$('#cdH').textContent=String(h).padStart(2,'0');$('#cdM').textContent=String(m).padStart(2,'0');$('#cdS').textContent=String(s).padStart(2,'0');$('#cdMsg').textContent='Faltan para la verbena · ¡Río Piedras te espera!';}
   else{$('#cd').hidden=true;$('#cdMsg').textContent=n<FIN?'¡Estamos en vivo en la Plaza de la Convalecencia! Ven antes de las 6:00 p.m.':'¡Gracias por ser parte de la 5ta Verbena Navideña! Nos vemos el año que viene.';}}
 tick();setInterval(tick,1000);
+if(Date.now()>new Date('2026-12-18T00:00:00-04:00').getTime()){const bf=$('#btnForm');if(bf){bf.removeAttribute('href');bf.textContent='Inscripciones cerradas';bf.style.opacity='.6';bf.style.pointerEvents='none'}$('#limTxt').innerHTML='<b>Inscripciones cerradas.</b> Escríbenos por WhatsApp para la próxima verbena.'}
 
 /* ---- Rutas ---- */
 const AUT=['María Medina','Johanny','Iris Yolanda Aponte','Samuel Pérez','Esteban López','Neftalí Sánchez'];
