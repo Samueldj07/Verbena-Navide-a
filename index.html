@@ -433,7 +433,7 @@ const PROG=[['Música navideña','M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3
 $('#prog').innerHTML=PROG.map(([t,d])=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
 const FOTOS=[['tarima','Grupo navideño en la tarima frente a la iglesia'],['plaza','La plaza desde lo alto: tarima, carpas y público'],['cuentos','Cuentos para los niños: El Rey Gaspar'],['ninos','Espacio infantil con lectura y juegos'],['cocina','El equipo de La Cocina del Ángel preparando la comida']];
 $('#rail').innerHTML=FOTOS.map(([f,c])=>`<figure><img src="media/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
-const VIDS=['Música en la tarima','Grupo de mujeres con faldas de flores','Cuatro y guitarra en vivo','La plaza llena desde arriba'];
+const VIDS=['Música en la tarima','Los Cantores de San Juan','Cuatro y guitarra en vivo','La plaza llena desde arriba'];
 $('#vids').innerHTML=VIDS.map((c,i)=>`<div><video controls playsinline preload="none" poster="media/video${i+1}.jpg" src="media/video${i+1}.mp4"></video><p>${c} · verbena pasada</p></div>`).join('');
 $('#afs').innerHTML=[['afiche','Afiche oficial de la 5ta Verbena Navideña'],['arte-verbena','La Verbena en comunidad'],['arte-servicio','Servicio que une a la comunidad'],['arte-auspiciadores','Gracias a nuestros auspiciadores']].map(([f,a])=>`<img src="media/${f}.jpg" alt="${a}" loading="lazy">`).join('');
 const rail=$('#rail');const step=d=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:'smooth'});
