@@ -55,7 +55,7 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
 <header class="top"><div class="w">
   <a class="brand" href="#inicio"><svg><use href="#holly"/></svg><span>5ta Verbena <i>Navideña</i></span></a>
   <nav class="nav">
-    <a href="#agenda">Programa</a><a href="#artistas">Artistas</a><a href="#recuerdos">Galería</a><a href="#comerciantes">Comerciantes</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
+    <a href="#agenda">Programa</a><a href="#menu">Menú</a><a href="#artistas">Artistas</a><a href="#recuerdos">Galería</a><a href="#comerciantes">Comerciantes</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
   </nav>
 </div></header>
 
@@ -136,6 +136,39 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
   <h2>Lo que vas a encontrar</h2>
   <ul id="prog"></ul>
 </div></section>
+
+<style>
+.menu{position:relative;padding:72px 0;background:var(--bg2);overflow:hidden}
+.mn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.mn img{width:100%;border-radius:18px;border:6px solid light-dark(#fffaf0,#203328);outline:2px solid var(--gold);outline-offset:6px;box-shadow:0 18px 40px rgb(60 30 10/.18)}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.pl b{font:700 20px "Playfair Display",serif;color:var(--grn)}
+.pl small{display:block;font-size:14px;color:var(--mut)}
+.pl i{flex:1;border-bottom:2px dotted var(--gold);transform:translateY(-6px);min-width:20px}
+.pl em{font:800 22px "Playfair Display",serif;color:var(--red);font-style:normal;white-space:nowrap;flex:none}
+.mn .nota{margin-top:16px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){.mn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="menu" id="menu">
+  <svg class="deco" viewBox="-50 -50 100 100" data-pz style="width:130px;left:-36px;top:20px;position:absolute"><use href="#pascua"/></svg>
+  <div class="w">
+    <div class="ttl"><h2>Menú y precios</h2><div class="orn"><span></span><svg><use href="#star"/></svg><span></span></div><p>Comida criolla para disfrutar en la plaza. Todo lo que compras apoya a los adultos mayores de SFM Charities.</p></div>
+    <div class="mn">
+      <img src="media/menu.jpg" alt="Menú y precios de la 5ta Verbena Navideña" loading="lazy">
+      <div>
+        <ul class="pl">
+          <li><span><b>Almuerzo Navideño</b><small>Arroz con gandules, pernil y ensalada de coditos</small></span><i></i><em>$10.00</em></li>
+          <li><span><b>Pinchos</b><small>Pollo o carne</small></span><i></i><em>$5.00</em></li>
+          <li><span><b>Bacalaítos</b></span><i></i><em>$3.00</em></li>
+          <li><span><b>Hot dogs</b></span><i></i><em>$3.00</em></li>
+          <li><span><b>Empanadillas</b></span><i></i><em>$2.00</em></li>
+          <li><span><b>Refrescos</b><small>Coca-Cola, Sprite y más</small></span><i></i><em>$2.00</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <style>
 .ag{position:relative;padding:72px 0;overflow:hidden}
