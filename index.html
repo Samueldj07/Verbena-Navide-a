@@ -55,7 +55,7 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
 <header class="top"><div class="w">
   <a class="brand" href="#inicio"><svg><use href="#holly"/></svg><span>5ta Verbena <i>Navideña</i></span></a>
   <nav class="nav">
-    <a href="#programa">Programa</a><a href="#recuerdos">Galería</a><a href="#comerciantes">Comerciantes</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
+    <a href="#programa">Programa</a><a href="#artistas">Artistas</a><a href="#recuerdos">Galería</a><a href="#comerciantes">Comerciantes</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
   </nav>
 </div></header>
 
@@ -136,6 +136,30 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
   <h2>Lo que vas a encontrar</h2>
   <ul id="prog"></ul>
 </div></section>
+
+<style>
+.art{position:relative;background:#1d4a2b;color:#f6ecd8;padding:70px 0;overflow:hidden}
+.art h2{color:#f6ecd8}.art .ttl p{color:#d9ccb0}
+.arts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.arts article{position:relative;background:#14301d;border:1.5px solid #c9a24a;border-radius:20px;padding:26px 20px 22px;text-align:center}
+.arts .mono{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#f5e8cf;color:#8c1b20;font:800 34px "Playfair Display",serif;box-shadow:0 0 0 4px #14301d,0 0 0 6px #c9a24a}
+.arts .mono img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.arts h3{color:#f6ecd8;font-size:24px;margin:0 0 4px}
+.arts p{margin:0;color:#e8c56a;font-weight:600;font-size:14px}
+.art .mas{text-align:center;margin-top:24px;color:#d9ccb0;font-style:italic}
+</style>
+<section class="art" id="artistas">
+  <svg class="deco" viewBox="-50 -50 100 100" data-pz style="width:140px;right:-40px;top:-30px;position:absolute"><use href="#pascua"/></svg>
+  <div class="w">
+    <div class="ttl"><h2>Artistas invitados</h2><div class="orn"><span></span><svg><use href="#star"/></svg><span></span></div><p>La música de la 5ta Verbena Navideña.</p></div>
+    <div class="arts">
+      <article><div class="mono">PB</div><h3>Ponchy Band</h3><p>Artista invitado</p></article>
+      <article><div class="mono">PS</div><h3>Los Pleneros de Severo</h3><p>Plena desde 1978 · Carolina, PR</p></article>
+      <article><div class="mono">MB</div><h3>Mauro Balette</h3><p>Artista invitado</p></article>
+    </div>
+    <p class="mas">¡Y más artistas por anunciar!</p>
+  </div>
+</section>
 
 <style>
 .sec{position:relative;padding:76px 0;overflow:hidden}
