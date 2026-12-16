@@ -55,7 +55,7 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
 <header class="top"><div class="w">
   <a class="brand" href="#inicio"><svg><use href="#holly"/></svg><span>5ta Verbena <i>Navideña</i></span></a>
   <nav class="nav">
-    <a href="#agenda">Programa</a><a href="#menu">Menú</a><a href="#artistas">Artistas</a><a href="#recuerdos">Galería</a><a href="#comerciantes">Comerciantes</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
+    <a href="#agenda">Programa</a><a href="#menu">Menú</a><a href="#rifa">Rifa</a><a href="#artistas">Artistas</a><a href="#recuerdos">Galería</a><a href="#comerciantes">Comerciantes</a><a href="#auspiciadores">Auspiciadores</a><a class="k" href="#llegar">Cómo llegar</a>
   </nav>
 </div></header>
 
@@ -203,7 +203,33 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
       <li class="mus" data-s="960" data-e="1020"><time>4:00<small>p.m.</small></time><div class="ev"><span class="tag a">Ahora en tarima</span><span class="tag s">Sigue en tarima</span><h3>Mauro Ballet</h3><p>La Venganza del Ratón</p></div></li>
       <li class="mus top" data-s="1020" data-e="1080"><time>5:00<small>p.m.</small></time><div class="ev"><span class="tag a">Ahora en tarima</span><span class="tag s">Sigue en tarima</span><h3>Gran cierre con La Pochy Band</h3><p>¡Hasta las 6:00 p.m.!</p></div></li>
     </ol>
-    <p class="sorteo">🎁 <b>Sorteos sorpresa</b> durante todo el evento. ¡Quédate hasta el final!</p>
+    <p class="sorteo">🎁 <b>Rifa gratuita</b> durante todo el evento: <b>$50, $100 y un televisor</b>. <a href="#rifa" style="color:#fff">Ver premios</a></p>
+  </div>
+</section>
+
+<style>
+.rifa{position:relative;background:var(--redbg);color:#fff;padding:70px 0;overflow:hidden;border-block:4px solid #c9a24a}
+.rifa h2{color:#fff}.rifa .ttl p{color:#f3e2bb}
+.prem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:980px;margin:0 auto}
+.prem div{background:#f5e8cf;color:#5a1014;border-radius:20px;padding:24px 16px;text-align:center;border:2px solid #e8c56a;box-shadow:0 14px 30px rgb(0 0 0/.25)}
+.prem div.g{background:#1d4a2b;color:#f6ecd8;transform:translateY(-10px)}
+.prem small{display:block;font-weight:700;font-size:13px;letter-spacing:.03em;color:#8c1b20}
+.prem div.g small{color:#e8c56a}
+.prem b{display:block;font:800 clamp(34px,6vw,52px)/1.05 "Playfair Display",serif;margin:8px 0 4px}
+.prem svg{width:54px;height:54px;margin:0 auto 4px;display:block}
+.rifa .cond{max-width:700px;margin:30px auto 0;text-align:center;font-size:16px}
+.rifa .cond strong{color:#e8c56a}
+@media(max-width:640px){.prem{grid-template-columns:minmax(0,1fr)}.prem div.g{transform:none;order:-1}}
+</style>
+<section class="rifa" id="rifa">
+  <div class="w">
+    <div class="ttl"><h2>Gran rifa navideña</h2><div class="orn"><span></span><svg><use href="#star"/></svg><span></span></div><p>Durante todo el evento · ¡Participar es gratis!</p></div>
+    <div class="prem">
+      <div class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg><small>GRAN PREMIO</small><b>Televisor</b></div>
+      <div><small>SEGUNDO PREMIO</small><b>$100</b>en efectivo</div>
+      <div><small>TERCER PREMIO</small><b>$50</b>en efectivo</div>
+    </div>
+    <p class="cond"><strong>Participación gratuita y voluntaria.</strong> No tienes que comprar nada para participar.</p>
   </div>
 </section>
 
@@ -558,7 +584,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
 
 /* ---- Público ---- */
-const PROG=[['Música navideña','M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z'],['Artesanos','M4 10h16l-2 10H6L4 10Zm4 0 4-6 4 6'],['Comida','M4 12h16M5 12a7 7 0 0 0 14 0M12 5v3'],['Pleneros','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z'],['Premios','M8 4h8v5a4 4 0 0 1-8 0V4Zm4 9v4m-4 4h8M8 6H4a3 3 0 0 0 4 4m8-4h4a3 3 0 0 1-4 4'],['Casa de brincos','M3 20h18M5 20V9l7-5 7 5v11M9 20v-5h6v5'],['Lectura de cuentos','M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7V5Z'],['Pintura de caritas para los niños','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9 10h.01M15 10h.01M8.5 14.5a4.5 4.5 0 0 0 7 0']];
+const PROG=[['Música navideña','M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm12-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z'],['Artesanos','M4 10h16l-2 10H6L4 10Zm4 0 4-6 4 6'],['Comida','M4 12h16M5 12a7 7 0 0 0 14 0M12 5v3'],['Pleneros','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z'],['Rifa gratuita','M8 4h8v5a4 4 0 0 1-8 0V4Zm4 9v4m-4 4h8M8 6H4a3 3 0 0 0 4 4m8-4h4a3 3 0 0 1-4 4'],['Casa de brincos','M3 20h18M5 20V9l7-5 7 5v11M9 20v-5h6v5'],['Lectura de cuentos','M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Zm16 0h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7V5Z'],['Pintura de caritas para los niños','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM9 10h.01M15 10h.01M8.5 14.5a4.5 4.5 0 0 0 7 0']];
 $('#prog').innerHTML=PROG.map(([t,d])=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
 const FOTOS=[['tarima','Grupo navideño en la tarima frente a la iglesia'],['plaza','La plaza desde lo alto: tarima, carpas y público'],['cuentos','Cuentos para los niños: El Rey Gaspar'],['ninos','Espacio infantil con lectura y juegos'],['cocina','El equipo de La Cocina del Ángel preparando la comida']];
 $('#rail').innerHTML=FOTOS.map(([f,c])=>`<figure><img src="media/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
