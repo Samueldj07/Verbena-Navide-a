@@ -436,7 +436,10 @@ input[type=checkbox]{width:22px;min-height:22px;margin:0 8px 0 0;vertical-align:
 .met{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .met button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Montserrat,sans-serif;cursor:pointer}
 .met button.on{border-color:var(--grn);background:var(--grn);color:light-dark(#f6ecd8,#14211a)}
-.cambio{font-weight:700;color:var(--grn);font-size:18px}
+.cambio{margin:6px 0 10px;padding:12px 14px;border-radius:14px;text-align:center;font-weight:700;font-size:15px;background:var(--bg2);color:var(--mut)}.cambio:empty{display:none}
+.cambio b{display:block;font:800 40px/1.1 'Playfair Display',serif;color:var(--grn)}
+.cambio.falta b{color:var(--red)}.cambio.ok{background:light-dark(#d9ecd9,#244b31);color:var(--grn)}
+.recCamb{text-align:center;background:light-dark(#d9ecd9,#244b31);color:var(--grn);border-radius:14px;padding:12px;margin-bottom:12px;font-weight:700}.recCamb b{display:block;font:800 44px/1.1 'Playfair Display',serif}
 .vacio{color:var(--mut);font-size:14px}
 .warn{background:light-dark(#fbe7c6,#4a3a16);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
@@ -544,7 +547,7 @@ tr.an td{text-decoration:line-through;color:var(--mut)}
 </div>
 </main>
 
-<div id="modal" class="modal" hidden><div class="box"><h3>Recibo</h3><div class="rec" id="recTxt"></div><div class="row" style="margin-top:14px"><button class="btn" id="recCopy">Copiar recibo</button><button class="btn r" id="recOk">Nueva venta</button></div></div></div>
+<div id="modal" class="modal" hidden><div class="box"><div class="recCamb" id="recCamb" hidden></div><h3>Recibo</h3><div class="rec" id="recTxt"></div><div class="row" style="margin-top:14px"><button class="btn" id="recCopy">Copiar recibo</button><button class="btn r" id="recOk">Nueva venta</button></div></div></div>
 <div id="elige" class="modal" hidden><div class="box"><h3 id="eT"></h3><div class="met" id="eOps"></div><div id="eMonto" hidden><label class="f">Precio ($)<input id="eM" type="number" inputmode="decimal" min="0" step="0.01"></label><button class="btn" id="eOk" style="width:100%">Añadir</button></div><button class="btn o" id="eNo" style="width:100%;margin-top:10px">Cancelar</button></div></div>
 <div id="toast" class="toast" hidden></div>
 
@@ -646,8 +649,8 @@ function pintarExtra(total){const x=$('#pagoExtra');const prev=x.dataset.m;
   else if(metodo==='Tarjeta')x.innerHTML='<p class="vacio">Pasa la tarjeta en el lector del negocio y anota la aprobación.</p><label class="f"># de aprobación<input id="ref"></label>';
   else x.innerHTML='<label class="f">Detalle del pago<input id="ref" placeholder="Ej. cheque, transferencia"></label>';
   if(metodo==='Efectivo'){$('#rec').oninput=()=>actCambio(calc(venta).total);actCambio(total)}}
-function actCambio(total){const r=+$('#rec').value||0;$('#camb').textContent=r?(r>=total?'Cambio: '+money(r-total):'Faltan '+money(total-r)):'';
-  $('#rapid').innerHTML=[total,5,10,20,50,100].filter((v,i,a)=>v>0&&(i===0||v>total)&&a.indexOf(v)===i).slice(0,4).map(v=>`<button class="mini" data-r="${v}" style="border-color:var(--grn);color:var(--grn)">${money(v)}</button>`).join('')}
+function actCambio(total){const r=+$('#rec').value||0,c=$('#camb');if(!r){c.innerHTML='';c.className='cambio';}else if(r>=total){c.className='cambio ok';c.innerHTML='Cambio a devolver<b>'+money(r-total)+'</b>';}else{c.className='cambio falta';c.innerHTML='Faltan<b>'+money(total-r)+'</b>';}
+  $('#rapid').innerHTML=[total,1,5,10,20,50,100].filter((v,i,a)=>v>0&&(i===0||v>total)&&a.indexOf(v)===i).slice(0,5).map(v=>`<button class="mini" data-r="${v}" style="border-color:var(--grn);color:var(--grn)">${money(v)}</button>`).join('')}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.add){const p=productos.find(x=>x.id===t.dataset.add);if(p)agregar(p)}
   else if(t.dataset.d){const l=venta[+t.dataset.i];l.q+=+t.dataset.d;if(l.q<=0)venta.splice(+t.dataset.i,1);pintarVenta()}
@@ -691,7 +694,7 @@ async function subirPend(){const p=ls.get('vb_pend',[]);const quedan=[];for(cons
 $('#pendBtn').onclick=subirPend;addEventListener('online',()=>{if(db)subirPend()});
 
 function textoRecibo(d){const f=new Date(d.t);return `5ta Verbena Navideña · Río Piedras\nSFM Charities, Inc.\n${f.toLocaleDateString('es-PR')} ${f.toLocaleTimeString('es-PR',{hour:'numeric',minute:'2-digit'})}  ${d.num}\n----------------------------\n`+d.lineas.map(l=>`${l.q} x ${l.n}\n   ${money(l.p*l.q)}`).join('\n')+`\n----------------------------\nSubtotal ${money(d.sub)}\nIVU      ${money(d.ivu)}\nTOTAL    ${money(d.total)}\nPago: ${d.metodo}${d.ref?' #'+d.ref:''}`+(d.recibido?`\nRecibido ${money(d.recibido)}  Cambio ${money(d.cambio)}`:'')+`\n\n¡Gracias! Río Piedras te espera.`}
-function mostrarRecibo(d){$('#recTxt').textContent=textoRecibo(d);$('#modal').hidden=false;$('#recOk').focus()}
+function mostrarRecibo(d){const rc=$('#recCamb');if(d.metodo==='Efectivo'&&d.recibido){rc.innerHTML='Entrega de cambio<b>'+money(d.cambio)+'</b>';rc.hidden=false}else rc.hidden=true;$('#recTxt').textContent=textoRecibo(d);$('#modal').hidden=false;$('#recOk').focus()}
 $('#recOk').onclick=()=>$('#modal').hidden=true;
 $('#recCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#recTxt').textContent);toast('Recibo copiado')}catch{toast('No se pudo copiar')}};
 
