@@ -399,7 +399,6 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
     <h1>Acceso dueños</h1>
     <p class="vacio" style="margin-top:0">Solo para el equipo autorizado de la 5ta Verbena Navideña.</p>
     <form id="fLogin" autocomplete="on">
-      <label class="f">¿Quién eres?<select id="lQuien" required><option value="">Escoge tu nombre</option></select></label>
       <label class="f">Correo<input id="lMail" type="email" autocomplete="username" required></label>
       <label class="f">Contraseña<input id="lPass" type="password" autocomplete="current-password" required></label>
       <p class="err" id="lErr" aria-live="polite"></p>
@@ -587,11 +586,9 @@ if(Date.now()>new Date('2026-12-18T00:00:00-04:00').getTime()){const bf=$('#btnF
 /* ---- Rutas ---- */
 const AUT=['María Medina','Johanny','Iris Yolanda Aponte','Samuel Pérez','Esteban López','Neftalí Sánchez'];
 const HUELLA='71c61452ac1e4d41858b2e4d89f492fbaf3c581b4c2c1c6194b3ace639678327';
-$('#lQuien').innerHTML+=AUT.map(n=>`<option>${n}</option>`).join('');
-const sesion=()=>{const x=ls.get('vb_ses',null);return x&&AUT.includes(x.n)&&Date.now()-x.t<16*36e5?x:null};
+const sesion=()=>{const x=ls.get('vb_ses',null);return x&&x.n&&Date.now()-x.t<16*36e5?x:null};
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const n=$('#lQuien').value,m=$('#lMail').value.trim().toLowerCase(),pw=$('#lPass').value;
-  if(!n){$('#lErr').textContent='Escoge tu nombre.';return}
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();const n='Equipo Verbena',m=$('#lMail').value.trim().toLowerCase(),pw=$('#lPass').value;
   let h='';try{h=await sha('verbena5|'+m+'|'+pw)}catch{}
   if(h!==HUELLA){$('#lErr').textContent='Correo o contraseña incorrectos.';$('#lPass').value='';return}
   ls.set('vb_ses',{n,t:Date.now()});$('#lErr').textContent='';$('#lPass').value='';location.hash='caja'});
@@ -599,7 +596,7 @@ $('#salir').onclick=()=>{ls.set('vb_ses',null)};
 function ruta(){let h=location.hash;if(!(window.claude&&window.claude.use)&&(h==='#caja'||h==='#acceso')){location.href='https://claude.ai/artifact/3MEJXgGuab9tQXoaRyS7ma#acceso';return}if(h==='#caja'&&!sesion()){location.replace('#acceso');return}
   if(h==='#acceso'&&sesion()){location.replace('#caja');return}
   const c=h==='#caja',a=h==='#acceso';$('#vPublica').hidden=c||a;$('#vCaja').hidden=!c;$('#vAcceso').hidden=!a;
-  if(c||a)scrollTo(0,0);if(c){$('#quien').textContent=sesion().n+(esDueno?' · dueño':'');iniciarCaja()}}
+  if(c||a)scrollTo(0,0);if(c){$('#quien').textContent='Equipo Verbena';iniciarCaja()}}
 addEventListener('hashchange',ruta);
 
 /* ---- Caja ---- */
@@ -619,7 +616,7 @@ async function iniciarCaja(){if(arrancada)return;arrancada=true;
   try{esDueno=!!(await usr?.canEdit());miId=await usr?.id();const w=await usr?.can('data.write');puedeEscribir=w==null?true:!!w}catch{puedeEscribir=true}
   if(!puedeEscribir){gate('<h3>Tu cuenta solo puede ver la página</h3><p>Pide al dueño que te invite como <b>Editor</b> para poder cobrar.</p>');return}
   $('#gate').hidden=true;$('#app').hidden=false;
-  $('#quien').textContent=(sesion()?.n||'')+(esDueno?' · dueño':'');
+  $('#quien').textContent='Equipo Verbena';
   $('#prodForm').hidden=!esDueno;$('#prodSolo').hidden=esDueno;$('#aSave').hidden=!esDueno;$('#ajSolo').hidden=esDueno;['#aIvu','#aAth','#aInc'].forEach(s=>$(s).disabled=!esDueno);
   const lt=setTimeout(()=>{$('#estado').textContent='Datos sin confirmar';$('#estado').className='pill bad'},10000);
   db.collection('productos').onSnapshot(s=>{productos=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.cat||'').localeCompare(b.cat||'')||(a.nombre||'').localeCompare(b.nombre||''));pintarTiles();pintarProductos()},e=>toast('Productos: '+e.code));
@@ -683,7 +680,7 @@ $('#cobrar').onclick=async()=>{if(!venta.length){toast('La venta está vacía');
   if(metodo==='Efectivo'){rec=r2($('#rec').value);if(rec&&rec<c.total){toast('El efectivo no cubre el total');return}cam=rec?r2(rec-c.total):0}else ref=($('#ref')?.value||'').trim();
   if(metodo!=='Efectivo'&&metodo!=='Otro'&&!ref&&!confirmarSinRef.ok){confirmarSinRef.ok=true;toast('Falta la referencia. Toca Cobrar otra vez para seguir sin ella.');return}
   confirmarSinRef.ok=false;const now=new Date(),id=now.getTime().toString(36)+Math.random().toString(36).slice(2,6);
-  const doc={t:now.getTime(),dia:hoyStr(now),num:'V-'+id.slice(-5).toUpperCase(),lineas:venta.map(l=>({n:l.nombre,p:l.precio,q:l.q,i:l.ivu})),art:c.art,sub:c.sub,ivu:c.ivu,total:c.total,metodo,ref,recibido:rec,cambio:cam,punto:$('#punto').value.trim()||'Sin nombre',cajero:sesion()?.n||'',por:miId||'',anulada:false};
+  const doc={t:now.getTime(),dia:hoyStr(now),num:'V-'+id.slice(-5).toUpperCase(),lineas:venta.map(l=>({n:l.nombre,p:l.precio,q:l.q,i:l.ivu})),art:c.art,sub:c.sub,ivu:c.ivu,total:c.total,metodo,ref,recibido:rec,cambio:cam,punto:$('#punto').value.trim()||'Sin nombre',cajero:$('#punto').value.trim()||'Equipo Verbena',por:miId||'',anulada:false};
   $('#cobrar').disabled=true;
   try{await guardar(id,doc)}catch(e){const p=ls.get('vb_pend',[]);p.push({id,doc});ls.set('vb_pend',p);revisarPend();toast('Sin conexión: la venta quedó guardada en este equipo')}
   $('#cobrar').disabled=false;mostrarRecibo(doc);venta=[];$('#pagoExtra').dataset.m='';pintarVenta()};
