@@ -61,6 +61,24 @@ svg[data-pz]{aspect-ratio:1;height:auto;overflow:visible}
 
 <main id="vPublica">
 <style>
+.hoyb{background:#8c1b20;color:#fff;border-bottom:4px solid #c9a24a;padding:26px 0}
+.hoyb .w{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+.hoyb img{width:100%;border-radius:14px;border:4px solid #e8c56a;box-shadow:0 12px 28px rgb(0 0 0/.3)}
+.hoyb h2{color:#fff;font:800 italic clamp(36px,6vw,58px)/1.05 "Playfair Display",serif;margin:0 0 6px}
+.hoyb p{margin:0 0 14px;font-size:17px;color:#f3e2bb}.hoyb p b{color:#fff}
+.hoyb .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hoyb .btn{background:#e8c56a;border-color:#e8c56a;color:#5a1014}.hoyb .btn.o{background:transparent;color:#fff;border-color:#fff}
+@media(max-width:700px){.hoyb .w{grid-template-columns:minmax(0,1fr);text-align:center}.hoyb img{max-width:320px;margin:0 auto}.hoyb .acts{justify-content:center}}
+</style>
+<section class="hoyb" id="hoy" hidden><div class="w">
+  <img src="media/hoy.jpg" alt="¡Llegó el gran día! 5ta Verbena Navideña, hoy 19 de diciembre">
+  <div>
+    <h2>¡Llegó el gran día!</h2>
+    <p><b>Hoy, sábado 19 de diciembre</b>, de 11:00 a.m. a 6:00 p.m. en la Plaza de la Convalecencia, Río Piedras. Música, comida, artesanos y actividades para los niños.</p>
+    <div class="acts"><a class="btn" href="#agenda">Ver el programa de hoy</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Plaza+de+la+Convalecencia+R%C3%ADo+Piedras+San+Juan+PR">Cómo llegar</a></div>
+  </div>
+</div></section>
+<style>
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 25% 30%,light-dark(#fbf3e2,#1d3125),transparent 70%)}
 .hero .lights{position:absolute;inset:0 0 auto}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding-block:66px 64px;position:relative}
@@ -580,6 +598,7 @@ function tick(){const n=Date.now();let ms=INI-n;
     $('#cdD').textContent=d;$('#cdH').textContent=String(h).padStart(2,'0');$('#cdM').textContent=String(m).padStart(2,'0');$('#cdS').textContent=String(s).padStart(2,'0');$('#cdMsg').textContent='Faltan para la verbena · ¡Río Piedras te espera!';}
   else{$('#cd').hidden=true;$('#cdMsg').textContent=n<FIN?'¡Estamos en vivo en la Plaza de la Convalecencia! Ven antes de las 6:00 p.m.':'¡Gracias por ser parte de la 5ta Verbena Navideña! Nos vemos el año que viene.';}}
 tick();setInterval(tick,1000);
+{const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===19&&n.getHours()<18)$('#hoy').hidden=false;}
 function agenda(){const n=new Date(),dia=n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===19,m=n.getHours()*60+n.getMinutes();const li=[...document.querySelectorAll('#tl li')];li.forEach(x=>x.classList.remove('now','next'));if(!dia||m>=1080)return;
   li.forEach(x=>{const s=+x.dataset.s,e=+(x.dataset.e||s+30);if(m>=s&&m<e)x.classList.add('now')});
   const mus=li.filter(x=>x.classList.contains('mus')),nx=mus.find(x=>+x.dataset.s>m);if(nx)nx.classList.add('next');}
